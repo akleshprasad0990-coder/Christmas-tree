@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>क्रिसमस उत्सव</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #05051a, #010105);
+    font-family: 'Segoe UI', sans-serif;
+    color: #f9f9f9;
+    text-align: center;
+  }
+  .step {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 500px;
+  }
+  .step.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  h1, h2 {
+    margin-bottom: 15px;
+  }
+  .tree {
+    font-size: 5rem;
+    margin: 15px 0;
+    transition: all 0.5s ease;
+    filter: brightness(0.4);
+  }
+  .tree.lit {
+    filter: brightness(1.3) drop-shadow(0 0 20px gold);
+    transform: scale(1.1);
+  }
+  button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 10px;
+    background: #e63946;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+  }
+  button:hover {
+    background: #c1121f;
+  }
+</style>
+</head>
+<body>
+
+<div class="step active" id="step1">
+  <div class="card">
+    <h1>क्रिसमस की शुभकामनाएँ! 🎅</h1>
+    <p>आपके लिए एक छोटा सा सरप्राइज है।</p>
+    <button onclick="showStep(2)">आगे बढ़ें</button>
+  </div>
+</div>
+
+<div class="step" id="step2">
+  <div class="card">
+    <h2>चलो क्रिसमस ट्री जगमगाते हैं!</h2>
+    <div class="tree" id="christmasTree">🎄</div>
+    <button onclick="lightUpTree()">ट्री जलाएँ ✨</button>
+  </div>
+</div>
+
+<div class="step" id="step3">
+  <div class="card">
+    <h1>हो हो हो! मैरी क्रिसमस! 🎄🎁</h1>
+    <p>आशा है यह क्रिसमस आपके जीवन में खुशियाँ, शांति और सफलता लेकर आए।</p>
+    <button onclick="showStep(1)">फिर से देखें</button>
+  </div>
+</div>
+
+<script>
+  function showStep(stepNumber) {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    document.getElementById('step' + stepNumber).classList.add('active');
+    if (stepNumber === 1) {
+      document.getElementById('christmasTree').classList.remove('lit');
+    }
+  }
+
+  function lightUpTree() {
+    document.getElementById('christmasTree').classList.add('lit');
+    setTimeout(() => {
+      showStep(3);
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>
